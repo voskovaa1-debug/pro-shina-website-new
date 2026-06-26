@@ -1,0 +1,157 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PRO-Шина | Шиномонтажный сервис</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <header class="header">
+        <div class="container">
+            <h1 class="logo">PRO-Шина</h1>
+            <nav class="nav">
+                <a href="#services" class="nav-link">Услуги</a>
+                <a href="#price-list" class="nav-link">Прайс-лист</a>
+                <a href="#gallery" class="nav-link">Галерея</a>
+                <a href="#booking" class="nav-link">Запись</a>
+                <a href="#contacts" class="nav-link">Контакты</a>
+            </nav>
+            <button class="menu-toggle" aria-label="Меню">☰</button>
+        </div>
+    </header>
+
+    <main>
+        <!-- Секция "Герой" - Информационная функция -->
+        <section id="hero" class="hero">
+            <div class="container">
+                <h2>Качественный шиномонтаж для вашего авто!</h2>
+                <p>Быстро, надежно, с гарантией. Мы позаботимся о ваших колесах!</p>
+                <a href="#booking" class="btn">Записаться онлайн</a>
+            </div>
+        </section>
+
+        <!-- Секция "Услуги" - Информационная функция -->
+        <section id="services" class="services">
+            <div class="container">
+                <h2>Наши услуги</h2>
+                <div class="services-grid">
+                    <div class="service-item">
+                        <h3>Шиномонтаж</h3>
+                        <p>Быстрая и профессиональная замена шин любых размеров.</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>Балансировка</h3>
+                        <p>Точная балансировка колес для комфортной езды и увеличения срока службы шин.</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>Ремонт проколов</h3>
+                        <p>Восстановление камерных и бескамерных шин после проколов и порезов.</p>
+                    </div>
+                    <div class="service-item">
+                        <h3>Сезонное хранение</h3>
+                        <p>Удобное и безопасное хранение ваших шин до следующего сезона.</p>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Модуль "Прайс-лист" - Обеспечение доступа к актуальному прайс-листу -->
+        <section id="price-list" class="price-list">
+            <div class="container">
+                <h2>Актуальный прайс-лист</h2>
+                <p>Цены на основные виды работ. Актуальность данных: <span id="price-date"></span></p>
+                <div class="table-responsive">
+                    <table id="prices-table" class="prices-table">
+                        <thead>
+                            <tr>
+                                <th>Радиус колеса</th>
+                                <th>Снятие/установка (4 шт.)</th>
+                                <th>Балансировка (4 шт.)</th>
+                                <th>Полный комплекс (4 шт.)</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <!-- Данные будут загружены сюда через JavaScript -->
+                            <tr><td colspan="4">Загрузка прайс-листа...</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+                <p class="price-note">Внимание: Цены могут варьироваться в зависимости от типа автомобиля (легковой/кроссовер/внедорожник) и специфики шин. Уточняйте у мастера.</p>
+            </div>
+        </section>
+
+        <!-- Модуль "Галерея" -->
+<section id="gallery" class="gallery">
+    <div class="container">
+        <h2>Наша работа в фотографиях</h2>
+        <div class="gallery-grid">
+            <img src="https://images.unsplash.com/photo-1596464716127-f2a8989710d5?w=600" alt="Работа 1">
+            <img src="https://images.unsplash.com/photo-1616801968538-4bc27014457e?w=600" alt="Работа 2">
+            <img src="https://images.unsplash.com/photo-1550537687-c9de370146f8?w=600" alt="Работа 3">
+            <img src="https://images.unsplash.com/photo-1579294247290-344422e11a19?w=600" alt="Работа 4">
+        </div>
+    </div>
+</section>
+
+
+        <!-- Модуль "Запись на сервис" - Сбор заявок -->
+        <section id="booking" class="booking">
+            <div class="container">
+                <h2>Запишитесь на сервис онлайн</h2>
+                <p>Оставьте свои данные, и мы свяжемся с вами в ближайшее время.</p>
+                <form id="booking-form" class="booking-form">
+                    <div class="form-group">
+                        <label for="client-name">Ваше имя:</label>
+                        <input type="text" id="client-name" name="clientName" required 
+                               pattern="[A-Za-zА-Яа-яЁё\s]{2,}" title="Имя должно содержать только буквы и быть не менее 2 символов"
+                               placeholder="Иван Петров">
+                    </div>
+                    <div class="form-group">
+                        <label for="client-phone">Контактный телефон:</label>
+                        <input type="tel" id="client-phone" name="clientPhone" required 
+                               pattern="^\+7\s?[\(]{0,1}9[0-9]{2}[\)]{0,1}\s?\d{3}[-]{0,1}\d{2}[-]{0,1}\d{2}$" 
+                               title="Введите номер в формате +7 (XXX) XXX-XX-XX"
+                               placeholder="+7 (9ХХ) ХХХ-ХХ-ХХ">
+                        <small class="phone-hint">Формат: +7 (9XX) XXX-XX-XX</small>
+                    </div>
+                    <div class="form-group">
+                        <label for="client-comment">Комментарий к заявке (необязательно):</label>
+                        <textarea id="client-comment" name="clientComment" rows="4" maxlength="500" placeholder="Укажите радиус колес, тип работ или удобное время"></textarea>
+                    </div>
+                    <button type="submit" class="btn">Отправить заявку</button>
+                    <p id="form-message" class="form-message"></p>
+                </form>
+            </div>
+        </section>
+
+        <!-- Секция "Контакты" - Геолокация и Обратная связь -->
+        <section id="contacts" class="contacts">
+            <div class="container">
+                <h2>Наши контакты</h2>
+                <div class="contact-info">
+                    <p><strong>Адрес:</strong> г. Казань, ул. Шиномонтажная, д. 15</p>
+                    <p><strong>Телефон:</strong> <a href="tel:+78005553535" class="click-to-call">+7 (800) 555-35-35</a></p>
+                    <p><strong>Email:</strong> <a href="mailto:info@pro-shina.ru">info@pro-shina.ru</a></p>
+                    <p><strong>Мессенджеры:</strong> 
+                        <a href="https://wa.me/79XXXXXXXXX" target="_blank" rel="noopener noreferrer">WhatsApp</a>, 
+                        <a href="https://t.me/pro_shina" target="_blank" rel="noopener noreferrer">Telegram</a>
+                    </p>
+                </div>
+                <div id="map" class="map-container"></div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="footer">
+        <div class="container">
+            <p>&copy; 2026 PRO-Шина. Все права защищены.</p>
+        </div>
+    </footer>
+
+    <!-- Подключение скриптов Яндекс.Карт и вашего скрипта -->
+    <script src="https://api-maps.yandex.ru/2.1/?apikey=ВАШ_ЯНДЕКС_API_КЛЮЧ&lang=ru_RU"></script>
+    <script src="script.js"></script>
+</body>
+</html>
