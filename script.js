@@ -28,36 +28,40 @@ document.addEventListener('DOMContentLoaded', () => {
     });
 
 
-    // 7.1 Модуль «Прайс-лист»: Загрузка данных из prices.json
+        // 7.1 Модуль «Прайс-лист»: Загрузка данных из облака JSONBin
     const pricesTableBody = document.querySelector('#prices-table tbody');
     const priceDateSpan = document.getElementById('price-date');
 
-    fetch('prices.json')
+    fetch('https://api.jsonbin.io/v3/b/6a3e7bebf5f4af5e29344eb9')
         .then(response => {
             if (!response.ok) {
-                throw new Error(`HTTP error! status: ${response.status}`);
+                throw new Error(`Ошибка сети: ${response.status}`);
             }
             return response.json();
         })
         .then(data => {
-            pricesTableBody.innerHTML = ''; // Очищаем "Загрузка прайс-листа..."
-            data.prices.forEach(item => {
+            // Данные в JSONBin лежат внутри свойства .record
+            const priceData = data.record; 
+            
+            pricesTableBody.innerHTML = ''; 
+            priceData.prices.forEach(item => {
                 const row = `
                     <tr>
                         <td>${item.radius}</td>
-                        <td>${item.снятиеУстановка} руб.</td>
-                        <td>${item.балансировка} руб.</td>
-                        <td>${item.комплекс} руб.</td>
+                        <td>${item.снятиеУстановка}</td>
+                        <td>${item.балансировка}</td>
+                        <td>${item.комплекс}</td>
                     </tr>
                 `;
                 pricesTableBody.innerHTML += row;
             });
-            priceDateSpan.textContent = data.last_updated; // Обновляем дату актуальности
+            priceDateSpan.textContent = priceData.last_updated;
         })
         .catch(error => {
-            console.error('Ошибка загрузки прайс-листа:', error);
-            pricesTableBody.innerHTML = `<tr><td colspan="4" style="color:red; text-align:center;">Ошибка загрузки прайс-листа. Пожалуйста, попробуйте позже.</td></tr>`;
+            console.error('Ошибка загрузки прайса:', error);
+            pricesTableBody.innerHTML = '<tr><td colspan="4" style="color:red; text-align:center;">Ошибка загрузки прайс-листа.</td></tr>';
         });
+
 
 
     // 7.2 Модуль «Запись на сервис»: Валидация формы
